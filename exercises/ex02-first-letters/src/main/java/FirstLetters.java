@@ -1,3 +1,5 @@
+import javax.swing.*;
+
 /**
  * Exercise (Chapter 1: Introduction to Java) — Strings and StringBuilder.
  *
@@ -25,7 +27,25 @@ public class FirstLetters {
      * @return the first character of each word, concatenated
      */
     public static String firstLetters(String words) {
-        // TODO: complete
-        return "";
+//        char first = words.charAt(0);
+//        String r = String.valueOf(first);
+//        for(int i = 1; i < words.length(); i++){
+//            if(words.charAt(i) == ' ' && i+1<words.length()){
+//                char a = words.charAt(i + 1);
+//                r = r + String.valueOf(a);
+//            }
+//
+//        }
+//        return r;
+        StringBuilder result = new StringBuilder();
+        result.append(words.charAt(0));
+        for (int i = 1; i < words.length(); i++) {
+            if (words.charAt(i) == ' ' && i + 1 < words.length()) {
+                result.append(words.charAt(i + 1));
+            }
+        }
+
+        return result.toString();
+
     }
 }
