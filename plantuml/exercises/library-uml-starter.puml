@@ -42,4 +42,72 @@ abstract class Item {
 
 ' TODO: add the arrows between all of your types.
 
+interface Borrowable {
+  + getLoanPeriodDays() : int
+}
+
+class Book {
+  + getLoanPeriodDays() : int
+}
+
+class DVD {
+  + getLoanPeriodDays() : int
+}
+
+class ReferenceOnlyItem
+
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceOnlyItem
+
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+note right of Book : Loan period is 21 days
+note right of DVD : Loan period is 7 days
+
+class Library {
+  + login(memberNumber : String) : Member
+  + addItem(item : Item) : void
+  + borrow(member : Member, item : Borrowable) : Loan
+  + isOnLoan(item : Borrowable) : boolean
+  + placeHold(member : Member, item : Borrowable) : Hold
+}
+
+class Member {
+  - memberNumber : String
+  - lateFeeCents : int
+  + clearLateFee() : void
+}
+
+class Librarian {
+  + addItem(library : Library, item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Loan {
+  - dueDate : LocalDate
+  - returned : boolean
+}
+
+class Hold
+
+Library "1" -- "0..*" Item : catalogues
+Library "1" -- "0..*" Member : registers
+Library "1" -- "0..*" Loan : tracks
+Library "1" -- "0..*" Hold : keeps
+
+Loan "0..*" --> "1" Member : borrower
+Loan "0..*" --> "1" Borrowable : item
+Hold "0..*" --> "1" Member : requester
+Hold "0..*" --> "1" Borrowable : requested item
+
+Librarian ..> Library : adds items
+Librarian ..> Member : waives fees
+
+note right of Library
+  Catalogue numbers are unique.
+  A hold is allowed only when the item is on loan.
+end note
+
 @enduml
